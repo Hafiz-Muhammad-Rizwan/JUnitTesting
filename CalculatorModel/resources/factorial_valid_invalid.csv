@@ -1,0 +1,10 @@
+n,expected
+0,1
+1,1
+2,2
+3,6
+4,24
+5,120
+-1,Exception
+-2,Exception
+-3,Exception
