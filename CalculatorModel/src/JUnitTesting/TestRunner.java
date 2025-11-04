@@ -18,9 +18,9 @@ public class TestRunner {
         System.out.println("========================================\n");
 
         LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(DiscoverySelectors.selectClass(CalculatorPresenterTest.class),
-                           DiscoverySelectors.selectClass(CalculatorTest.class),
-                           DiscoverySelectors.selectClass(CalculatorViewTest.class))
+                .selectors(DiscoverySelectors.selectClass(CalculatorModelFastTests.class),
+                           DiscoverySelectors.selectClass(CalculatorModelIntegrationTests.class),
+                           DiscoverySelectors.selectClass(CalculatorModelSlowTests.class))
                 .build();
 
         executeLauncher(request);
@@ -35,7 +35,7 @@ public class TestRunner {
         System.out.println("========================================\n");
 
         LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(DiscoverySelectors.selectClass(CalculatorPresenterTest.class))
+                .selectors(DiscoverySelectors.selectClass(CalculatorModelFastTests.class))
                 .build();
 
         executeLauncher(request);
@@ -50,7 +50,7 @@ public class TestRunner {
         System.out.println("========================================\n");
 
         LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(DiscoverySelectors.selectClass(CalculatorTest.class))
+                .selectors(DiscoverySelectors.selectClass(CalculatorModelIntegrationTests.class))
                 .build();
 
         executeLauncher(request);
@@ -65,7 +65,7 @@ public class TestRunner {
         System.out.println("========================================\n");
 
         LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(DiscoverySelectors.selectClass(CalculatorViewTest.class))
+                .selectors(DiscoverySelectors.selectClass(CalculatorModelSlowTests.class))
                 .build();
 
         executeLauncher(request);
@@ -80,8 +80,8 @@ public class TestRunner {
         System.out.println("========================================\n");
 
         LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(DiscoverySelectors.selectClass(CalculatorPresenterTest.class),
-                           DiscoverySelectors.selectClass(CalculatorTest.class))
+                .selectors(DiscoverySelectors.selectClass(CalculatorModelFastTests.class),
+                           DiscoverySelectors.selectClass(CalculatorModelIntegrationTests.class))
                 .build();
 
         executeLauncher(request);
@@ -102,10 +102,10 @@ public class TestRunner {
         System.out.println("========================================");
         System.out.println("Tests Found:        " + listener.getSummary().getTestsFoundCount());
         System.out.println("Tests Started:      " + listener.getSummary().getTestsStartedCount());
-        
+
         // Calculate successful tests (started - failed - aborted)
-        long successful = listener.getSummary().getTestsStartedCount() 
-                        - listener.getSummary().getTestsFailedCount() 
+        long successful = listener.getSummary().getTestsStartedCount()
+                        - listener.getSummary().getTestsFailedCount()
                         - listener.getSummary().getTestsAbortedCount();
         System.out.println("Tests Successful:   " + successful);
         System.out.println("Tests Failed:       " + listener.getSummary().getTestsFailedCount());
@@ -133,7 +133,7 @@ public class TestRunner {
             System.out.println("  java TestRunner fast");
             System.out.println("  java TestRunner all");
             System.out.println("========================================\n");
-            
+
             // Run all tests by default if no args provided
             runAllTests();
             return;

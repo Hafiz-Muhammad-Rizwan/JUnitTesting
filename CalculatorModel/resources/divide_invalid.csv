@@ -3,3 +3,8 @@ a ,b,expected
 5,0,Exception
 0,5,0
 -6,-3,2
+0,0,Exception
+12,6,2
+6,2,3
+10,2,5
+16,4,4
